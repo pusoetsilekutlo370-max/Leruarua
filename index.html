@@ -1,0 +1,494 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#11110f">
+  <meta name="description" content="Meet WÄISTY: the beat-bending dance icon that moves to every tempo, track, and style.">
+  <title>WÄISTY® — Born for the beat</title>
+  <style>
+    :root {
+      color-scheme: dark;
+      --ink: #f5f2e9;
+      --muted: #9e9d96;
+      --bg: #11110f;
+      --panel: #1b1b18;
+      --lime: #d7ff62;
+      --violet: #9b7aff;
+      --tempo: 0.6s;
+      font-family: "Space Grotesk", sans-serif;
+    }
+
+    * { box-sizing: border-box; }
+    body {
+      margin: 0;
+      min-width: 320px;
+      background: var(--bg);
+      color: var(--ink);
+    }
+    button, input { font: inherit; }
+    button { color: inherit; }
+    a { color: inherit; text-decoration: none; }
+    .shell { max-width: 1440px; margin: auto; padding: 0 6.1vw; }
+    .topbar {
+      min-height: 82px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      border-bottom: 1px solid #ffffff1a;
+    }
+    .wordmark { font-size: 23px; font-weight: 700; letter-spacing: -.08em; }
+    .wordmark span { color: var(--lime); }
+    .nav { display: flex; align-items: center; gap: 34px; color: #c6c4bc; font-size: 13px; }
+    .nav a:hover { color: var(--lime); }
+    .edition {
+      font: 10px "DM Mono", monospace;
+      color: var(--lime);
+      letter-spacing: .12em;
+      border: 1px solid #d7ff624d;
+      border-radius: 30px;
+      padding: 9px 13px;
+    }
+    main { padding: 64px 0 46px; }
+    .hero {
+      display: grid;
+      grid-template-columns: 1.03fr .97fr;
+      min-height: 574px;
+      align-items: center;
+      gap: 5.2vw;
+    }
+    .eyebrow, .micro {
+      font: 10px "DM Mono", monospace;
+      text-transform: uppercase;
+      letter-spacing: .15em;
+      color: var(--muted);
+    }
+    .eyebrow { color: var(--lime); display: flex; align-items: center; gap: 10px; }
+    .eyebrow::before { content: ""; width: 21px; height: 1px; background: var(--lime); }
+    h1 { font-size: clamp(56px, 8.3vw, 116px); line-height: .86; letter-spacing: -.09em; margin: 25px 0 24px; }
+    h1 em { color: var(--lime); font-style: normal; }
+    .intro { max-width: 425px; color: #b7b5ae; font-size: 15px; line-height: 1.7; }
+    .intro strong { color: var(--ink); font-weight: 500; }
+    .cta-row { display: flex; align-items: center; gap: 18px; margin-top: 30px; }
+    .button {
+      border: 0;
+      border-radius: 3px;
+      background: var(--lime);
+      color: #171811;
+      padding: 14px 19px;
+      cursor: pointer;
+      font-size: 12px;
+      font-weight: 700;
+      transition: transform .2s, background .2s;
+    }
+    .button:hover { transform: translateY(-2px); background: #e4ff9b; }
+    .text-link { font-size: 11px; color: #c7c5bd; }
+    .text-link span { color: var(--lime); padding-left: 5px; }
+    .art {
+      min-height: 510px;
+      position: relative;
+      display: grid;
+      place-items: center;
+      isolation: isolate;
+    }
+    .art::before {
+      content: "";
+      position: absolute;
+      z-index: -2;
+      width: min(39vw, 455px);
+      aspect-ratio: 1;
+      border-radius: 50%;
+      background: radial-gradient(circle, #9b7aff44 0, #9b7aff17 45%, transparent 72%);
+    }
+    .orbit {
+      position: absolute;
+      width: min(37vw, 430px);
+      aspect-ratio: 1;
+      border: 1px solid #ffffff19;
+      border-radius: 50%;
+      transform: rotate(-22deg) scaleY(.55);
+    }
+    .orbit::after {
+      content: "";
+      position: absolute;
+      width: 7px; height: 7px;
+      top: 13%; left: 21%;
+      background: var(--lime);
+      border-radius: 50%;
+      box-shadow: 0 0 14px var(--lime);
+    }
+    .sticker {
+      position: absolute;
+      z-index: 4;
+      right: 3%; top: 15%;
+      display: grid; place-items: center;
+      width: 84px; height: 84px;
+      border-radius: 50%;
+      background: var(--lime);
+      color: #161710;
+      text-align: center;
+      font: 9px/1.35 "DM Mono", monospace;
+      transform: rotate(12deg);
+    }
+    .sticker b { font-size: 18px; letter-spacing: -.1em; }
+    .mascot {
+      width: min(32vw, 370px);
+      min-width: 265px;
+      overflow: visible;
+      filter: drop-shadow(0 26px 28px #0008);
+      transform-origin: 50% 78%;
+      animation: groove var(--tempo) ease-in-out infinite alternate;
+    }
+    .mascot .head { transform-box: fill-box; transform-origin: 50% 95%; animation: nod calc(var(--tempo) * .75) ease-in-out infinite alternate; }
+    .mascot .arm-left { transform-box: fill-box; transform-origin: 85% 20%; animation: arm-left var(--tempo) ease-in-out infinite alternate; }
+    .mascot .arm-right { transform-box: fill-box; transform-origin: 15% 20%; animation: arm-right var(--tempo) ease-in-out infinite alternate; }
+    .mascot .waist { transform-box: fill-box; transform-origin: 50% 15%; animation: waist var(--tempo) ease-in-out infinite alternate; }
+    .mascot .leg-left { transform-box: fill-box; transform-origin: 80% 6%; animation: leg-left var(--tempo) ease-in-out infinite alternate; }
+    .mascot .leg-right { transform-box: fill-box; transform-origin: 20% 6%; animation: leg-right var(--tempo) ease-in-out infinite alternate; }
+    @keyframes groove { from { transform: translateY(4px) rotate(-2deg); } to { transform: translateY(-10px) rotate(2deg); } }
+    @keyframes nod { from { transform: rotate(-7deg); } to { transform: rotate(9deg); } }
+    @keyframes arm-left { from { transform: rotate(-12deg); } to { transform: rotate(25deg); } }
+    @keyframes arm-right { from { transform: rotate(15deg); } to { transform: rotate(-23deg); } }
+    @keyframes waist { from { transform: rotate(-12deg) translateX(-3px); } to { transform: rotate(13deg) translateX(3px); } }
+    @keyframes leg-left { from { transform: rotate(-6deg); } to { transform: rotate(12deg); } }
+    @keyframes leg-right { from { transform: rotate(8deg); } to { transform: rotate(-12deg); } }
+    .art[data-style="ballet"] .mascot { animation-name: ballet; }
+    .art[data-style="ballet"] .waist { animation-name: ballet-waist; }
+    .art[data-style="shuffle"] .mascot { animation-name: shuffle; }
+    .art[data-style="shuffle"] .leg-left, .art[data-style="shuffle"] .leg-right { animation-duration: calc(var(--tempo) * .58); }
+    .art[data-style="salsa"] .waist { animation-name: salsa-waist; }
+    .art[data-style="robot"] .mascot { animation-name: robot; animation-timing-function: steps(2, end); }
+    .art[data-style="robot"] .waist, .art[data-style="robot"] .arm-left, .art[data-style="robot"] .arm-right { animation-timing-function: steps(2, end); }
+    @keyframes ballet { from { transform: translateY(1px) rotate(-4deg) scale(.98); } to { transform: translateY(-25px) rotate(5deg) scale(1.02); } }
+    @keyframes ballet-waist { from { transform: rotate(-5deg); } to { transform: rotate(6deg); } }
+    @keyframes shuffle { from { transform: translateY(0) skewX(-5deg); } to { transform: translateY(-6px) skewX(5deg); } }
+    @keyframes salsa-waist { from { transform: rotate(-21deg) translateX(-4px); } to { transform: rotate(21deg) translateX(4px); } }
+    @keyframes robot { 0% { transform: translateY(0) rotate(-3deg); } 50% { transform: translateY(-5px) rotate(3deg); } 100% { transform: translateY(0) rotate(-3deg); } }
+    .sound-wave { position: absolute; bottom: 11%; left: 50%; transform: translateX(-50%); display: flex; align-items: center; gap: 4px; height: 26px; }
+    .sound-wave i { display: block; width: 2px; height: 7px; border-radius: 5px; background: var(--lime); animation: wave .58s ease-in-out infinite alternate; }
+    .sound-wave i:nth-child(3n) { animation-delay: -.3s; }
+    .sound-wave i:nth-child(2n) { animation-delay: -.15s; }
+    @keyframes wave { to { height: 22px; } }
+    .art.is-paused .mascot, .art.is-paused .mascot *, .art.is-paused .sound-wave i { animation-play-state: paused; }
+    .art.is-paused .sound-wave { opacity: .35; }
+    .art.beat-hit .waist { animation: beat-punch .16s ease-out; }
+    @keyframes beat-punch { 50% { filter: brightness(1.45); transform: scale(1.08); } }
+    .now-playing {
+      position: absolute;
+      bottom: 2%; right: 0;
+      display: flex; align-items: center; gap: 9px;
+      font: 9px "DM Mono", monospace; color: #aaa9a1;
+      text-transform: uppercase; letter-spacing: .12em;
+    }
+    .live-dot { height: 6px; width: 6px; background: var(--lime); border-radius: 50%; box-shadow: 0 0 9px var(--lime); }
+    .studio {
+      display: grid;
+      grid-template-columns: 1.05fr 1fr 1fr;
+      border: 1px solid #ffffff20;
+      background: #191916;
+      margin-top: 12px;
+    }
+    .studio-cell { min-height: 151px; padding: 23px 25px; border-right: 1px solid #ffffff20; }
+    .studio-cell:last-child { border: 0; }
+    .cell-head { display: flex; justify-content: space-between; align-items: center; }
+    .micro { font-size: 9px; }
+    .value { font: 11px "DM Mono", monospace; color: var(--lime); }
+    .tempo-display { font-size: 29px; font-weight: 600; letter-spacing: -.07em; margin: 13px 0 8px; }
+    .tempo-display small { font: 9px "DM Mono", monospace; color: var(--muted); letter-spacing: .1em; }
+    input[type="range"] {
+      appearance: none; width: 100%; height: 2px; background: #4a4a43; margin: 8px 0;
+      accent-color: var(--lime); cursor: pointer;
+    }
+    input[type="range"]::-webkit-slider-thumb { appearance: none; height: 11px; width: 11px; border-radius: 50%; background: var(--lime); }
+    input[type="range"]::-moz-range-thumb { height: 11px; width: 11px; border: 0; border-radius: 50%; background: var(--lime); }
+    .range-labels { display: flex; justify-content: space-between; color: #77776f; font: 8px "DM Mono", monospace; }
+    .styles { display: flex; flex-wrap: wrap; gap: 7px; margin-top: 17px; }
+    .style-chip {
+      border: 1px solid #ffffff24; background: transparent;
+      padding: 7px 9px; font-size: 9px; color: #b9b8b0; cursor: pointer; border-radius: 2px;
+      transition: color .15s, border-color .15s, background .15s;
+    }
+    .style-chip:hover, .style-chip.active { color: #181910; border-color: var(--lime); background: var(--lime); }
+    .track-drop {
+      width: 100%; min-height: 63px; border: 1px dashed #ffffff38; background: #ffffff04;
+      display: flex; align-items: center; justify-content: space-between; gap: 10px; padding: 12px;
+      margin-top: 16px; text-align: left; cursor: pointer;
+    }
+    .track-drop:hover { border-color: var(--lime); }
+    .track-copy { min-width: 0; }
+    .track-copy b { display: block; font-size: 10px; font-weight: 500; overflow: hidden; white-space: nowrap; text-overflow: ellipsis; }
+    .track-copy small { display: block; color: #88877f; font-size: 8px; margin-top: 5px; }
+    .upload-icon { font-size: 16px; color: var(--lime); }
+    #track-input { display: none; }
+    #audio { display: none; }
+    .track-status { display: flex; justify-content: space-between; margin-top: 8px; color: #85847d; font: 8px "DM Mono", monospace; }
+    .foot {
+      display: flex; justify-content: space-between; align-items: center;
+      padding: 21px 0 30px; color: #77766f; font: 9px "DM Mono", monospace;
+      letter-spacing: .08em; text-transform: uppercase;
+    }
+    .foot b { color: #bbb9b0; font-weight: 400; }
+    @media (max-width: 800px) {
+      .shell { padding: 0 6vw; }
+      .nav { gap: 17px; }
+      .hero { grid-template-columns: 1fr 1fr; gap: 2vw; min-height: 480px; }
+      .art { min-height: 400px; }
+      .sticker { width: 68px; height: 68px; font-size: 8px; }
+      .studio-cell { padding: 19px 16px; }
+      .styles { gap: 5px; }
+    }
+    @media (max-width: 600px) {
+      .topbar { min-height: 68px; }
+      .nav a { display: none; }
+      .nav { gap: 0; }
+      main { padding-top: 44px; }
+      .hero { grid-template-columns: 1fr; gap: 0; }
+      h1 { font-size: clamp(62px, 17vw, 96px); margin-top: 20px; }
+      .intro { font-size: 14px; max-width: 360px; }
+      .art { min-height: 370px; margin-top: -3px; }
+      .mascot { width: 280px; min-width: 0; }
+      .art::before, .orbit { width: 315px; }
+      .sticker { right: 8%; top: 9%; }
+      .sound-wave { bottom: 8%; }
+      .studio { grid-template-columns: 1fr; }
+      .studio-cell { min-height: auto; border-right: 0; border-bottom: 1px solid #ffffff20; padding: 20px; }
+      .studio-cell:last-child { border-bottom: 0; }
+      .studio-cell:nth-child(1) { min-height: 143px; }
+      .studio-cell:nth-child(2) { min-height: 121px; }
+      .styles { margin-top: 13px; }
+      .foot { font-size: 8px; gap: 12px; }
+      .foot span:last-child { text-align: right; }
+    }
+    @media (prefers-reduced-motion: reduce) {
+      *, *::before, *::after { animation-duration: .001ms !important; animation-iteration-count: 1 !important; scroll-behavior: auto !important; }
+    }
+  </style>
+</head>
+<body>
+  <div class="shell">
+    <header class="topbar">
+      <a class="wordmark" href="#" aria-label="Wäisty home">WÄISTY<span>®</span></a>
+      <nav class="nav" aria-label="Main navigation">
+        <a href="#moves">The moves</a>
+        <a href="#studio">Beat studio</a>
+        <span class="edition">THE ORIGINAL GROOVE</span>
+      </nav>
+    </header>
+
+    <main>
+      <section class="hero" aria-labelledby="headline">
+        <div class="copy">
+          <div class="eyebrow">Meet your new dance icon</div>
+          <h1 id="headline">ALL BEAT.<br><em>NO FEET?</em></h1>
+          <p class="intro"><strong>This is WÄISTY.</strong> Part dance-floor legend, part certified wiggle machine. Any song, any speed, any style — just press play and let the waist do the talking.</p>
+          <div class="cta-row">
+            <button class="button" id="dance-button" type="button">MAKE IT MOVE <span aria-hidden="true">↗</span></button>
+            <a class="text-link" href="#studio">Pick a groove <span>↓</span></a>
+          </div>
+        </div>
+
+        <div class="art" id="moves" data-style="afro" aria-label="Wäisty dancing">
+          <div class="orbit"></div>
+          <div class="sticker"><span>100%<br>WAIST<br><b>POWER</b></span></div>
+          <svg class="mascot" viewBox="0 0 340 430" role="img" aria-labelledby="mascot-title">
+            <title id="mascot-title">Wäisty, a cheerful purple dance character</title>
+            <defs>
+              <linearGradient id="body" x1="0" x2="1" y1="0" y2="1"><stop stop-color="#b39aff"/><stop offset="1" stop-color="#7755d7"/></linearGradient>
+              <linearGradient id="shine" x1="0" x2="1"><stop stop-color="#fff" stop-opacity=".3"/><stop offset="1" stop-color="#fff" stop-opacity="0"/></linearGradient>
+              <linearGradient id="boot" x1="0" x2="0" y1="0" y2="1"><stop stop-color="#f8f3e5"/><stop offset="1" stop-color="#b9b3a5"/></linearGradient>
+            </defs>
+            <g class="leg-left">
+              <path d="M142 320 Q138 365 123 390 L147 405 Q177 370 176 329Z" fill="#8d6ded"/>
+              <path d="M124 385 Q106 392 105 411 Q122 423 158 414 L163 402 L146 389Z" fill="url(#boot)"/>
+              <path d="M119 408h37" stroke="#766f62" stroke-width="3"/>
+            </g>
+            <g class="leg-right">
+              <path d="M197 321 Q209 365 222 389 L198 405 Q169 372 166 330Z" fill="#7859d1"/>
+              <path d="M199 387 Q220 388 230 407 Q216 425 180 418 L176 405 L192 390Z" fill="url(#boot)"/>
+              <path d="M185 410h39" stroke="#766f62" stroke-width="3"/>
+            </g>
+            <g class="arm-left">
+              <path d="M119 190 Q84 201 78 244 L58 271 Q53 281 64 286 Q74 288 84 273 L112 257 L148 220Z" fill="url(#body)"/>
+              <path d="M61 272 Q51 270 47 278 Q49 286 62 289 Q72 290 76 283Z" fill="#f3bfaa"/>
+              <path d="M101 216l19 9" stroke="#d3c4ff" stroke-width="5" stroke-linecap="round"/>
+            </g>
+            <g class="arm-right">
+              <path d="M215 188 Q250 193 263 229 L286 245 Q297 254 290 263 Q282 269 267 258 L237 245 L199 219Z" fill="url(#body)"/>
+              <path d="M285 243 Q298 239 304 247 Q303 257 292 263 Q281 266 276 258Z" fill="#f3bfaa"/>
+              <path d="M241 211l-16 13" stroke="#d3c4ff" stroke-width="5" stroke-linecap="round"/>
+            </g>
+            <g class="waist">
+              <path d="M118 207 Q169 187 220 207 L213 319 Q169 341 126 316Z" fill="url(#body)"/>
+              <path d="M119 264 Q169 276 217 261 L215 287 Q166 304 122 285Z" fill="#d7ff62"/>
+              <path d="M122 265 Q169 276 215 263" fill="none" stroke="#f1ffbd" stroke-width="3" opacity=".8"/>
+              <path d="M135 218 Q154 210 172 212" stroke="url(#shine)" stroke-width="9" stroke-linecap="round"/>
+              <circle cx="169" cy="280" r="5" fill="#1b1b18"/>
+            </g>
+            <g class="head">
+              <path d="M107 126 Q103 65 164 57 Q229 57 232 121 L224 186 Q214 214 169 214 Q124 211 115 183Z" fill="url(#body)"/>
+              <path d="M108 121 Q99 91 118 68 Q127 37 163 45 Q186 28 207 49 Q237 52 235 89 Q224 75 210 76 Q193 96 161 88 Q140 110 108 121Z" fill="#30234d"/>
+              <path d="M114 105 Q126 83 145 79" fill="none" stroke="#bca9ff" stroke-width="7" stroke-linecap="round"/>
+              <ellipse cx="145" cy="135" rx="8" ry="12" fill="#17151d"/>
+              <ellipse cx="195" cy="135" rx="8" ry="12" fill="#17151d"/>
+              <circle cx="148" cy="131" r="2.5" fill="#fff"/>
+              <circle cx="198" cy="131" r="2.5" fill="#fff"/>
+              <path d="M153 164 Q169 181 188 161" fill="none" stroke="#342347" stroke-width="5" stroke-linecap="round"/>
+              <ellipse cx="128" cy="157" rx="9" ry="5" fill="#f390b8" opacity=".65"/>
+              <ellipse cx="211" cy="157" rx="9" ry="5" fill="#f390b8" opacity=".65"/>
+              <path d="M111 111 Q118 99 128 96" fill="none" stroke="#fff" stroke-opacity=".28" stroke-width="4" stroke-linecap="round"/>
+            </g>
+            <path d="M137 309 Q169 317 204 305" fill="none" stroke="#d4c7ff" stroke-opacity=".55" stroke-width="2"/>
+          </svg>
+          <div class="sound-wave" aria-hidden="true"><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i></div>
+          <div class="now-playing"><span class="live-dot"></span><span id="dance-status">currently catching a beat</span></div>
+        </div>
+      </section>
+
+      <section class="studio" id="studio" aria-label="Dance controls">
+        <div class="studio-cell">
+          <div class="cell-head"><span class="micro">01 / SET THE TEMPO</span><span class="value">BPM</span></div>
+          <div class="tempo-display"><span id="bpm-value">100</span> <small>BPM</small></div>
+          <input id="tempo" type="range" min="60" max="180" value="100" aria-label="Dance tempo in beats per minute">
+          <div class="range-labels"><span>60 · SLOW SWAY</span><span>180 · CHAOS</span></div>
+        </div>
+        <div class="studio-cell">
+          <div class="cell-head"><span class="micro">02 / PICK A PERSONALITY</span><span class="value" id="style-name">AFRO BOUNCE</span></div>
+          <div class="styles" role="group" aria-label="Dance style">
+            <button class="style-chip active" type="button" data-style="afro">Afro bounce</button>
+            <button class="style-chip" type="button" data-style="amapiano">Amapiano</button>
+            <button class="style-chip" type="button" data-style="hiphop">Hip-hop</button>
+            <button class="style-chip" type="button" data-style="salsa">Salsa</button>
+            <button class="style-chip" type="button" data-style="ballet">Ballet</button>
+            <button class="style-chip" type="button" data-style="shuffle">Shuffle</button>
+            <button class="style-chip" type="button" data-style="robot">Robot</button>
+          </div>
+        </div>
+        <div class="studio-cell">
+          <div class="cell-head"><span class="micro">03 / DROP YOUR ANTHEM</span><span class="value">YOUR TRACK, YOUR RULES</span></div>
+          <button class="track-drop" id="upload-button" type="button">
+            <span class="track-copy"><b id="track-title">Add a song from your device</b><small>MP3, WAV, M4A · stays on your device</small></span>
+            <span class="upload-icon" aria-hidden="true">＋</span>
+          </button>
+          <input id="track-input" type="file" accept="audio/*" aria-label="Choose an audio track">
+          <audio id="audio" controls></audio>
+          <div class="track-status"><span id="track-status">NO TRACK LOADED</span><span id="track-time">—:—</span></div>
+        </div>
+      </section>
+    </main>
+    <footer class="foot">
+      <span>WÄISTY® <b>— MADE FOR THE MOMENT</b></span>
+      <span>THE WAIST KNOWS WHAT TO DO.</span>
+    </footer>
+  </div>
+  <script>
+    const art = document.querySelector(".art");
+    const tempo = document.querySelector("#tempo");
+    const bpmValue = document.querySelector("#bpm-value");
+    const styleName = document.querySelector("#style-name");
+    const status = document.querySelector("#dance-status");
+    const audio = document.querySelector("#audio");
+    const trackInput = document.querySelector("#track-input");
+    const trackTitle = document.querySelector("#track-title");
+    const trackStatus = document.querySelector("#track-status");
+    const trackTime = document.querySelector("#track-time");
+    let objectUrl;
+    let audioContext;
+    let analyser;
+    let source;
+    let animationFrame;
+
+    function setTempo(value) {
+      const bpm = Number(value);
+      bpmValue.textContent = bpm;
+      document.documentElement.style.setProperty("--tempo", `${60 / bpm}s`);
+    }
+    tempo.addEventListener("input", (event) => setTempo(event.target.value));
+
+    document.querySelectorAll(".style-chip").forEach((button) => {
+      button.addEventListener("click", () => {
+        document.querySelector(".style-chip.active")?.classList.remove("active");
+        button.classList.add("active");
+        art.dataset.style = button.dataset.style;
+        styleName.textContent = button.textContent.toUpperCase();
+        status.textContent = `${button.textContent} mode activated`;
+      });
+    });
+
+    document.querySelector("#dance-button").addEventListener("click", () => {
+      const paused = art.classList.toggle("is-paused");
+      document.querySelector("#dance-button").innerHTML = paused
+        ? 'WAKE THE WAIST <span aria-hidden="true">↗</span>'
+        : 'MAKE IT MOVE <span aria-hidden="true">↗</span>';
+      if (audio.src) {
+        if (paused) audio.pause();
+        else audio.play().catch(() => { status.textContent = "press play on your track to start"; });
+      }
+      if (!paused) status.textContent = "currently catching a beat";
+    });
+
+    document.querySelector("#upload-button").addEventListener("click", () => trackInput.click());
+    trackInput.addEventListener("change", () => {
+      const file = trackInput.files?.[0];
+      if (!file) return;
+      if (objectUrl) URL.revokeObjectURL(objectUrl);
+      objectUrl = URL.createObjectURL(file);
+      audio.src = objectUrl;
+      trackTitle.textContent = file.name;
+      trackStatus.textContent = "READY TO PLAY";
+      status.textContent = "ready when you are";
+      audio.load();
+    });
+
+    async function startBeatDetection() {
+      if (!audioContext) {
+        audioContext = new (window.AudioContext || window.webkitAudioContext)();
+        analyser = audioContext.createAnalyser();
+        analyser.fftSize = 256;
+        source = audioContext.createMediaElementSource(audio);
+        source.connect(analyser);
+        analyser.connect(audioContext.destination);
+      }
+      if (audioContext.state === "suspended") await audioContext.resume();
+      cancelAnimationFrame(animationFrame);
+      const data = new Uint8Array(analyser.frequencyBinCount);
+      let previousEnergy = 0;
+      const detectBeat = () => {
+        if (audio.paused || audio.ended) return;
+        analyser.getByteFrequencyData(data);
+        let energy = 0;
+        for (let i = 0; i < 10; i++) energy += data[i];
+        energy /= 10;
+        if (energy > previousEnergy * 1.28 && energy > 35) {
+          art.classList.remove("beat-hit");
+          void art.offsetWidth;
+          art.classList.add("beat-hit");
+          window.setTimeout(() => art.classList.remove("beat-hit"), 160);
+        }
+        previousEnergy = previousEnergy * .78 + energy * .22;
+        animationFrame = requestAnimationFrame(detectBeat);
+      };
+      detectBeat();
+    }
+    audio.addEventListener("play", () => {
+      art.classList.remove("is-paused");
+      status.textContent = "locked to your track";
+      trackStatus.textContent = "NOW PLAYING";
+      startBeatDetection().catch(() => { status.textContent = "track playing"; });
+    });
+    audio.addEventListener("pause", () => {
+      trackStatus.textContent = audio.currentTime > 0 ? "PAUSED" : "READY TO PLAY";
+      cancelAnimationFrame(animationFrame);
+    });
+    audio.addEventListener("ended", () => { trackStatus.textContent = "TRACK FINISHED"; });
+    audio.addEventListener("timeupdate", () => {
+      const minutes = Math.floor(audio.currentTime / 60);
+      const seconds = Math.floor(audio.currentTime % 60).toString().padStart(2, "0");
+      trackTime.textContent = `${minutes}:${seconds}`;
+    });
+    window.addEventListener("beforeunload", () => {
+      if (objectUrl) URL.revokeObjectURL(objectUrl);
+      audioContext?.close();
+    });
+  </script>
+</body>
+</html>
